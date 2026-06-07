@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F8F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface2: #F0F0F6;
+  --color-border: rgba(0,0,0,0.07);
+  --color-border2: rgba(0,0,0,0.11);
+  --color-text: #1A1A2E;
+  --color-text2: #4A4A6A;
+  --color-text3: #8888A4;
+
+  /* Primary - Indigo (modern, premium) */
+  --color-primary: #5B4CDB;
+  --color-primary-light: #EEEDFF;
+
+  /* CTA - Coral (energy, action) */
+  --color-accent: #E8553D;
+  --color-accent-light: #FFF0ED;
+
+  /* Health/Success - Teal */
+  --color-teal: #0D9488;
+  --color-teal-light: #E6FAF8;
+
+  /* Warning - Amber */
+  --color-amber: #D97706;
+  --color-amber-light: #FFF8EB;
+
+  /* Info - Blue */
+  --color-blue: #3B82F6;
+  --color-blue-light: #EFF6FF;
+
+  /* Protein - Purple */
+  --color-purple: #7C3AED;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+input[type="range"]::-webkit-slider-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-surface2);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: -10px;
+  box-shadow: 0 2px 8px rgba(91,76,219,0.3);
+}
+
+/* Ambient background */
+.quiz-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.quiz-ambient::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,76,219,0.05) 0%, transparent 70%);
+  top: -150px; right: -150px;
+  animation: float1 14s ease-in-out infinite;
+}
+.quiz-ambient::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,148,136,0.04) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  animation: float2 18s ease-in-out infinite;
+}
+@keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-25px, 15px); } }
+@keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(15px, -25px); } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
